@@ -233,8 +233,10 @@ from DPGAnalysis.HGCalNanoAOD.nanoHGCML_cff import customizeReco,customizeMerged
 # Uncomment if you didn't schedule SimClusters/CaloParticles
 # process = customizeNoMergedCaloTruth(process)
 # merged simclusters (turn off if you aren't running through PEPR)
-process = customizeMergedSimClusters(process)
+# process = customizeMergedSimClusters(process)
 process = customizeReco(process)
+if hasattr(process, "nanoHGCMLRecoSequence") and hasattr(process, "mergedSimClusterTables"):
+    process.nanoHGCMLRecoSequence.remove(process.mergedSimClusterTables)
 
 # End of customisation functions
 
